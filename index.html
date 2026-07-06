@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0d3b52">
+<title>Maiorca 2026</title>
+<style>
+:root{
+  --sea-deep:#0d3b52; --sea:#1a6b8f; --sea-light:#4aa3c4;
+  --sand:#f5efe4; --sand-warm:#ede3d0; --stone:#c9b79c;
+  --terra:#c85a3a; --terra-soft:#e8a087;
+  --olive:#7a8450; --ink:#20262b; --muted:#5f6b73;
+  --white:#fffdf9;
+  --beach:#2a9d8f; --drive:#5a7a9a; --sunset:#e07a3f; --food:#b58a2e; --warn:#c0392b; --star:#8e44ad;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  background:var(--sand); color:var(--ink); line-height:1.5;
+  padding-bottom:76px; overflow-x:hidden;
+}
+/* ---------- HERO ---------- */
+.hero{
+  position:relative; background:linear-gradient(165deg,#0a2f42 0%,#134b66 45%,#1a6b8f 100%);
+  color:var(--white); padding:34px 20px 26px; overflow:hidden;
+}
+.hero .sun{position:absolute;top:26px;right:30px;width:56px;height:56px;border-radius:50%;
+  background:radial-gradient(circle,#ffe9b8 0%,#ffcf6e 55%,rgba(255,207,110,0) 72%);
+  box-shadow:0 0 40px 12px rgba(255,207,110,.35)}
+.hero .wave{position:absolute;left:0;right:0;bottom:-1px;height:34px;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 18px,transparent 18px 36px)}
+.hero h1{font-size:30px;font-weight:800;letter-spacing:-.5px;position:relative}
+.hero .dates{font-size:15px;font-weight:600;color:#ffd89b;margin-top:2px;position:relative}
+.hero .sub{font-size:12.5px;opacity:.82;margin-top:8px;position:relative}
+.hero .chips{display:flex;gap:6px;margin-top:14px;position:relative;flex-wrap:wrap}
+.hero .chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);
+  padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;backdrop-filter:blur(4px)}
+/* ---------- PHASE STRIP ---------- */
+.phases{display:flex;gap:0;background:var(--sea-deep);overflow-x:auto;scrollbar-width:none}
+.phases::-webkit-scrollbar{display:none}
+.phase{flex:0 0 auto;padding:9px 14px;color:rgba(255,255,255,.6);font-size:11px;font-weight:700;
+  white-space:nowrap;border-bottom:3px solid transparent;text-transform:uppercase;letter-spacing:.3px}
+.phase.on{color:#fff;border-color:var(--terra)}
+/* ---------- SECTIONS ---------- */
+.view{display:none;padding:16px 14px 20px}
+.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sec-title{font-size:12px;font-weight:800;color:var(--terra);text-transform:uppercase;
+  letter-spacing:1px;margin:4px 0 12px;display:flex;align-items:center;gap:8px}
+.sec-title::after{content:"";flex:1;height:1px;background:var(--stone)}
+/* ---------- DAY CARD ---------- */
+.day{background:var(--white);border-radius:18px;margin-bottom:14px;overflow:hidden;
+  box-shadow:0 2px 14px rgba(13,59,82,.07);border:1px solid rgba(201,183,156,.35)}
+.day-head{padding:14px 16px;cursor:pointer;display:flex;align-items:center;gap:12px;
+  background:linear-gradient(100deg,var(--sand-warm),var(--white))}
+.day-num{flex:0 0 auto;width:44px;height:44px;border-radius:13px;background:var(--sea-deep);
+  color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.day-num b{font-size:18px;font-weight:800}
+.day-num small{font-size:8.5px;text-transform:uppercase;opacity:.8;margin-top:1px}
+.day-h-txt{flex:1;min-width:0}
+.day-h-txt h3{font-size:14.5px;font-weight:700;color:var(--sea-deep)}
+.day-sun{font-size:11px;color:var(--muted);margin-top:2px}
+.day-caret{color:var(--sea);font-size:13px;transition:transform .25s}
+.day.open .day-caret{transform:rotate(90deg)}
+.day-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.day.open .day-body{max-height:4000px}
+.tl{padding:6px 16px 16px;position:relative}
+.item{position:relative;padding:8px 0 8px 26px;font-size:13.5px}
+.item::before{content:"";position:absolute;left:7px;top:14px;bottom:-4px;width:2px;background:var(--sand-warm)}
+.item:last-child::before{display:none}
+.item .dot{position:absolute;left:2px;top:12px;width:12px;height:12px;border-radius:50%;
+  background:#fff;border:3px solid var(--sea-light)}
+.item.t-beach .dot{border-color:var(--beach)} .item.t-drive .dot{border-color:var(--drive)}
+.item.t-sunset .dot{border-color:var(--sunset)} .item.t-food .dot{border-color:var(--food)}
+.item.t-star .dot{border-color:var(--star)}
+.item .tm{font-weight:800;color:var(--sea-deep);margin-right:5px}
+.item .tag{display:inline-block;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;
+  padding:1px 7px;border-radius:10px;margin-right:6px;vertical-align:1px;color:#fff}
+.tag.beach{background:var(--beach)} .tag.drive{background:var(--drive)}
+.tag.sunset{background:var(--sunset)} .tag.food{background:var(--food)} .tag.star{background:var(--star)}
+.drive-line{font-size:12px;color:var(--drive);font-style:italic;padding:2px 0 2px 26px}
+.drive-line::before{content:"🚗 "}
+/* callouts */
+.note{margin:8px 0 4px;padding:10px 12px;border-radius:11px;font-size:12.5px;line-height:1.45}
+.note.warn{background:#fdeeeb;border-left:4px solid var(--warn);color:#7a2416}
+.note.tip{background:#e9f4f8;border-left:4px solid var(--sea);color:#0d3b52}
+.note b{font-weight:800}
+.opts{display:flex;flex-direction:column;gap:8px;margin:8px 0 2px}
+.opt{border:1.5px solid var(--stone);border-radius:12px;padding:10px 12px;background:var(--sand)}
+.opt h4{font-size:12px;font-weight:800;color:var(--sea-deep);margin-bottom:3px;display:flex;align-items:center;gap:6px}
+.opt p{font-size:12px;color:var(--muted)}
+.opt .badge{font-size:9px;font-weight:800;background:var(--sea-deep);color:#fff;padding:1px 7px;border-radius:9px}
+/* ---------- BUDGET ---------- */
+.card{background:var(--white);border-radius:16px;padding:16px;margin-bottom:14px;
+  box-shadow:0 2px 14px rgba(13,59,82,.07);border:1px solid rgba(201,183,156,.35)}
+.card h3{font-size:15px;color:var(--sea-deep);margin-bottom:10px;display:flex;align-items:center;gap:8px;font-weight:800}
+.split{display:flex;gap:10px;margin-bottom:14px}
+.split div{flex:1;text-align:center;padding:14px 8px;border-radius:13px;color:#fff}
+.split .cos{background:linear-gradient(135deg,var(--olive),#5f6a3d)}
+.split .sas{background:linear-gradient(135deg,var(--terra),#a8472c)}
+.split small{font-size:11px;opacity:.9;display:block}
+.split b{font-size:22px;font-weight:800}
+.brow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;
+  border-bottom:1px solid var(--sand-warm);font-size:13px;gap:8px}
+.brow:last-child{border:none}
+.brow .v{font-weight:800;white-space:nowrap}
+.brow .who{font-size:10px;font-weight:700;padding:1px 8px;border-radius:9px;background:var(--sand-warm);color:var(--muted)}
+.brow .who.c{background:#e8ecd8;color:#5f6a3d} .brow .who.s{background:#f6e0d8;color:#a8472c}
+.brow.open{background:#fef9e7;margin:0 -8px;padding:9px 8px;border-radius:8px}
+.brow.tot{border-top:2px solid var(--sea-deep);font-weight:800;color:var(--sea-deep);margin-top:4px}
+.brow.lost .v{color:var(--warn)}
+.pill{display:inline-block;font-size:9px;font-weight:800;padding:1px 6px;border-radius:8px;margin-left:4px}
+.pill.used{background:#e8ecd8;color:#5f6a3d} .pill.lost{background:#f6d9d3;color:var(--warn)}
+/* ---------- INFO LISTS ---------- */
+.spot{padding:11px 0;border-bottom:1px solid var(--sand-warm)}
+.spot:last-child{border:none}
+.spot b{color:var(--sea-deep);font-size:13.5px} .spot p{font-size:12.5px;color:var(--muted);margin-top:3px}
+.nofly{background:#fdeeeb;border-radius:11px;padding:11px 12px;margin-top:8px;font-size:12.5px;
+  border-left:4px solid var(--warn);color:#7a2416}
+.nofly b{font-weight:800}
+.sunset-row{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--sand-warm);font-size:12.5px}
+.sunset-row:last-child{border:none}
+.sunset-row .d{font-weight:800;color:var(--terra);flex:0 0 44px}
+.sea-yes{color:var(--beach);font-weight:800} .sea-no{color:var(--terra);font-weight:700}
+.mapbtn{display:inline-flex;align-items:center;gap:5px;background:var(--sea);color:#fff;
+  font-size:11px;font-weight:700;padding:5px 11px;border-radius:20px;text-decoration:none;margin-top:6px}
+/* ---------- NAV ---------- */
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--white);
+  border-top:1px solid var(--stone);display:flex;box-shadow:0 -3px 16px rgba(13,59,82,.08);z-index:50}
+.nav button{flex:1;background:none;border:none;padding:9px 4px 8px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);font-size:9.5px;font-weight:700}
+.nav button .ic{font-size:19px;line-height:1}
+.nav button.on{color:var(--terra)}
+.nav button.on .ic{transform:translateY(-1px)}
+.foot{text-align:center;font-size:11px;color:var(--muted);padding:14px;font-style:italic}
+.todo{background:var(--sea-deep);color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.todo h3{color:#ffd89b;font-size:13px;margin-bottom:8px;font-weight:800}
+.todo li{font-size:12.5px;list-style:none;padding:4px 0 4px 20px;position:relative;opacity:.95}
+.todo li::before{content:"○";position:absolute;left:0;color:#ffd89b;font-weight:800}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="sun"></div>
+  <h1>Maiorca</h1>
+  <div class="dates">11 – 22 Luglio 2026</div>
+  <div class="sub">Sasha &amp; Costanza · Tour de force · 11 giorni tutta l'isola</div>
+  <div class="chips"><span>🏔 Nord</span><span>🌊 Sud caraibico</span><span>🏙 Palma &amp; Sud-Ovest</span></div>
+  <div class="wave"></div>
+</div>
+
+<div class="phases" id="phases">
+  <div class="phase on" data-v="itin">📅 Itinerario</div>
+  <div class="phase" data-v="budget">💰 Budget</div>
+  <div class="phase" data-v="drone">🚁 Droni</div>
+  <div class="phase" data-v="info">🌄 Info</div>
+  <div class="phase" data-v="book">⛵ Escursioni</div>
+</div>
+
+<!-- ============ ITINERARIO ============ -->
+<div class="view on" id="itin"></div>
+
+<!-- ============ BUDGET ============ -->
+<div class="view" id="budget">
+  <div class="sec-title">Budget di gruppo</div>
+  <div class="card">
+    <div class="split">
+      <div class="cos"><small>Costanza</small><b>484€</b></div>
+      <div class="sas"><small>Sasha</small><b>707€</b></div>
+    </div>
+    <div class="brow"><span>Alloggio Nord (Octopus, 515 −250 welfare)</span><span><span class="v">265€</span> <span class="who c">Cost.</span></span></div>
+    <div class="brow"><span>Alloggio Sud (Sa Ràpita)</span><span><span class="v">219€</span> <span class="who c">Cost.</span></span></div>
+    <div class="brow"><span>Auto Maiorca 11-22 (Avenger)</span><span><span class="v">190€</span> <span class="who s">Sasha</span></span></div>
+    <div class="brow"><span>Volo FR7167 (ritorno-orig. spostato ad andata +92 cambio) <span class="pill used">usato</span></span><span><span class="v">262€</span> <span class="who s">Sasha</span></span></div>
+    <div class="brow"><span>Nuovo volo ritorno Palma-Napoli <span class="pill used">usato</span></span><span><span class="v">110€</span> <span class="who s">Sasha</span></span></div>
+    <div class="brow lost"><span>Volo andata originario <span class="pill lost">perso</span></span><span><span class="v">110€</span> <span class="who s">Sasha</span></span></div>
+    <div class="brow lost"><span>Traghetto Alcúdia-Ciutadella <span class="pill lost">perso</span></span><span><span class="v">35€</span> <span class="who s">Sasha</span></span></div>
+    <div class="brow"><span>Alloggio Palma (casa Manuela 17-18)</span><span><span class="v">gratis</span> <span class="who">—</span></span></div>
+    <div class="brow open"><span>Alloggio S'Arenal 19-21 (3 notti)</span><span><span class="v">da definire</span></span></div>
+    <div class="brow tot"><span>TOTALE ATTUALE</span><span class="v">1191€</span></div>
+  </div>
+  <div class="note tip" style="margin-bottom:14px"><b>Trasporto aereo:</b> 372€ di biglietti realmente usati (262+110) · 145€ di perdite non recuperabili (110+35). Tenuti distinti per non contarli due volte.</div>
+  <div class="note warn"><b>Voce aperta:</b> l'alloggio S'Arenal è ancora da prenotare. Quando definito, aggiorna totale e ripartizione. Se lo paga Costanza, il divario 484€ vs 707€ si riduce.</div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>🚗 Auto — prenotata</h3>
+    <div class="brow"><span>Veicolo</span><span class="v">MG/Peugeot Avenger</span></div>
+    <div class="brow"><span>Coperture</span><span class="v">Full + Roadtrip</span></div>
+    <div class="brow"><span>Ritiro</span><span class="v">11/7 · 18:00</span></div>
+    <div class="brow"><span>Riconsegna PMI</span><span class="v">22/7 · entro 10:30</span></div>
+    <div class="note warn" style="margin-top:10px">Ritiro 18:00 con volo che atterra 17:10: se Ryanair ritarda >45 min è a rischio. Verifica grace-period del banco autonoleggio.</div>
+  </div>
+</div>
+
+<!-- ============ DRONE ============ -->
+<div class="view" id="drone">
+  <div class="sec-title">DJI Mini 4 Pro · &lt;250 g</div>
+  <div class="card">
+    <p style="font-size:13px;color:var(--muted)">Più libertà operativa sotto i 250 g, ma Maiorca ha molte ZPS. Consulta <b style="color:var(--sea-deep)">SEMPRE l'app ENAIRE Drones</b> prima di ogni decollo. Mantieni il drone a vista (VLOS), max 120 m, mai su spiagge affollate.</p>
+  </div>
+  <div class="card">
+    <h3>📍 Spot consigliati (open)</h3>
+    <div class="spot"><b>1 · Can Picafort / Sud Baia Alcúdia</b><p>Fuori da zone militari/aeroportuali. Decolla dalla spiaggia presto e vola sul mare. Evita l'entroterra (s'Albufera/s'Albufereta: vietato sotto 200 m).</p></div>
+    <div class="spot"><b>2 · Colònia de Sant Jordi</b><p>Spazio aereo libero. Resta sull'acqua turchese. No interno, specie salobrar (saline) di Campos (limite 200 m).</p></div>
+    <div class="spot"><b>3 · Parc de Mondragó (Santanyí)</b><p>Nessuna restrizione aeronautica ma riserva avifauna. Decolla da scogliera/spiaggia e vai subito sul mare. No pinete/canneti retrostanti.</p></div>
+    <div class="spot"><b>4 · Serra de Tramuntana &amp; Sa Calobra</b><p>Attenzione ai forti venti nei canyon (tramontana): destabilizzano droni leggeri. Solo riprese costiere.</p></div>
+    <div class="spot"><b>5 · Cala Mesquida / Cala Agulla</b><p>Dune e pinete spettacolari dall'alto. Vola su mare/spiaggia; evita dune protette a nidificazione.</p></div>
+    <div class="spot"><b>6 · Es Trenc (verso il mare)</b><p>Sabbia bianca + acqua caraibica = riprese top all'alba. No verso l'interno (saline Campos, 200 m).</p></div>
+    <div class="spot"><b>7 · Cala Pi</b><p>Fiordo stretto = riprese verticali drammatiche. Attenzione al vento incanalato tra le pareti.</p></div>
+    <div class="spot"><b>8 · Sa Ràpita / costa sud</b><p>Spazio aperto, poco traffico aereo, ottimo per decolli tranquilli sul mare.</p></div>
+  </div>
+  <div class="card">
+    <h3>⚠️ Zone rosse (no-fly)</h3>
+    <div class="nofly"><b>Cabrera</b> e <b>Dragonera</b>: riserve assolute, droni vietati senza permessi speciali.</div>
+    <div class="nofly" style="margin-top:8px"><b>Penisola di Formentor:</b> area sensibile (UNESCO + ZPS) spesso in restrizione ENAIRE. Non volare senza verifica app. Evita Cala Formentor affollata e la zona del faro.</div>
+  </div>
+  <div class="card">
+    <h3>📋 Regole generali</h3>
+    <div class="spot"><p>App ENAIRE prima di ogni decollo · Registrazione operatore UAS (Open A1, verifica iscrizione AESA) · Assicurazione RC raccomandata · Max 120 m AGL · No volo su folla · No notturno senza luci conformi.</p></div>
+  </div>
+</div>
+
+<!-- ============ INFO ============ -->
+<div class="view" id="info">
+  <div class="sec-title">I tramonti del viaggio</div>
+  <div class="card">
+    <div class="sunset-row"><span class="d">13/7</span><span>Es Colomer / Talaia d'Albercutx — <span class="sea-no">non sul mare</span> (guarda a nord-est): bagliore rosso sulle scogliere, dura pochi minuti.</span></div>
+    <div class="sunset-row"><span class="d">14/7</span><span>Cala de Deià / Sa Foradada — <span class="sea-yes">sul mare ✓</span> (costa ovest).</span></div>
+    <div class="sunset-row"><span class="d">15/7</span><span>Es Trenc — <span class="sea-yes">sul mare ✓</span> (sud).</span></div>
+    <div class="sunset-row"><span class="d">18/7</span><span>Sant Elm — <span class="sea-yes">sul mare ✓</span> con Dragonera sullo sfondo.</span></div>
+  </div>
+  <div class="sec-title">Luoghi per zona</div>
+  <div class="card">
+    <div class="spot"><b>Nord (Can Picafort)</b><p>Alcúdia, Platja de Muro, Cap de Formentor, Pollença, Cala Sant Vicenç.</p></div>
+    <div class="spot"><b>Tramuntana (ovest)</b><p>Sa Calobra, Sóller, Valldemossa, Deià, Banyalbufar.</p></div>
+    <div class="spot"><b>Est e Centro</b><p>Porto Cristo (Coves del Drac), S'Illot, Cala Millor, Cala Agulla, Cala Mesquida, Sineu.</p></div>
+    <div class="spot"><b>Sud (Sa Ràpita)</b><p>Es Trenc, Caló des Moro, Cala Llombards, Mondragó, Santanyí, Cala Pi, Colònia de Sant Jordi.</p></div>
+    <div class="spot"><b>Palma &amp; Sud-Ovest</b><p>Palma, Cabrera, S'Arenal, Sant Elm, Dragonera, Port d'Andratx, Cala Llamp, Cala Fornells.</p></div>
+  </div>
+</div>
+
+<!-- ============ ESCURSIONI ============ -->
+<div class="view" id="book">
+  <div class="sec-title">Escursioni prenotabili · per porto</div>
+  <div class="todo">
+    <h3>⏳ Da chiudere</h3>
+    <li>Prenotare alloggio S'Arenal → aggiornare budget</li>
+    <li>Confermare orario esatto tour Cabrera 6h (mattino)</li>
+    <li>Confermare grace-period ritiro auto sera 11/7</li>
+    <li>Prenotare Coves del Drac (10:00, con spettacolo lago)</li>
+  </div>
+  <div class="card">
+    <div class="spot"><b>⚓ Colònia de Sant Jordi</b><p>Isola di Cabrera — prenotare in anticipo. Tour mattutino 6h ~9:30 con Excursions a Cabrera (Cova Blava se il mare lo permette).</p></div>
+    <div class="spot"><b>⚓ Alcúdia / Platja de Muro</b><p>Giro baia in catamarano, avvistamento delfini, tour Formentor in semirigido.</p></div>
+    <div class="spot"><b>⚓ Port de Sóller</b><p>Traghetto Port de Sóller → Sa Calobra, tour Sa Foradada.</p></div>
+    <div class="spot"><b>⚓ Porto Cristo</b><p>Tour costa est e grotte.</p></div>
+    <div class="spot"><b>⚓ Palma</b><p>Catamarano baia di Palma, vela al tramonto.</p></div>
+    <div class="spot"><b>⚓ Andratx / Sant Elm</b><p>Parco Naturale di Dragonera (traghetto da Sant Elm).</p></div>
+  </div>
+</div>
+
+<div class="foot">Guida Maiorca 2026 · v3 verificata · offline-ready</div>
+
+<!-- ============ NAV ============ -->
+<div class="nav" id="nav">
+  <button class="on" data-v="itin"><span class="ic">📅</span>Giorni</button>
+  <button data-v="budget"><span class="ic">💰</span>Budget</button>
+  <button data-v="drone"><span class="ic">🚁</span>Droni</button>
+  <button data-v="info"><span class="ic">🌄</span>Info</button>
+  <button data-v="book"><span class="ic">⛵</span>Barche</button>
+</div>
+
+<script>
+// ---------- DATA ----------
+const T={beach:'beach',drive:'drive',sunset:'sunset',food:'food',star:'star'};
+const days=[
+{n:11,dow:'SAB',phase:'🏔 Nord',title:'Arrivo · Valldemossa al tramonto',sun:'☀ 06:25 · 🌄 21:08',
+ items:[
+  {t:'',tm:'15:15',x:'Volo Ryanair FR7167 Napoli → Palma (arrivo 17:10).'},
+  {t:'',tm:'18:00',x:'Ritiro auto (Avenger). Orario prudenziale.'},
+  {drive:'Aeroporto PMI → Valldemossa: ~25 km, ~25 min'},
+  {t:'',tm:'18:30',x:'Valldemossa — borgo di pietra, assaggia la coca de patata.'},
+  {drive:'Valldemossa → Banyalbufar: ~10 km, ~15 min'},
+  {t:'sunset',tag:'tramonto',tm:'19:45',x:'Banyalbufar — terrazzamenti a picco sul mare, cena col tramonto.'},
+  {t:'food',tag:'cena',x:'Ristorante panoramico a Banyalbufar. ~20-25€ pp'},
+  {t:'',tm:'21:30',x:'Trasferimento a Can Picafort, check-in.'},
+  {drive:'Banyalbufar → Can Picafort: ~85 km, ~1h20 (arrivo ~22:50)'},
+ ],
+ warn:'Giornata di arrivo lunga: guida notturna dopo cena, arrivo ~22:50 (reception fino 23:30). Tieni a portata il numero hotel.'},
+
+{n:12,dow:'DOM',phase:'🏔 Nord',title:'La risalita della Costa Est',sun:'☀ 06:25 · 🌄 21:07',
+ tip:'Percorso riordinato sud→nord: niente zig-zag, si procede sempre verso casa.',
+ items:[
+  {t:'',tm:'08:30',x:'Porto Cristo — colazione sul porticciolo.'},
+  {drive:'Can Picafort → Porto Cristo: ~45 km, ~40 min'},
+  {t:'',tm:'10:00',x:'Coves del Drac — grotte e lago (prenotato, con spettacolo musicale).'},
+  {drive:'Porto Cristo → S\'Illot: ~6 km, ~10 min'},
+  {t:'beach',tag:'spiaggia',tm:'11:15',x:'S\'Illot — primo bagno in acque cristalline.'},
+  {drive:'S\'Illot → Cala Millor: ~5 km, ~8 min'},
+  {t:'food',tag:'pranzo',tm:'13:00',x:'Cala Millor — pranzo lungomare e passeggiata.'},
+  {drive:'Cala Millor → Cala Agulla: ~15 km, ~20 min'},
+  {t:'beach',tag:'spiaggia',tm:'15:00',x:'Cala Agulla — spiaggia bianca tra i pini.'},
+  {drive:'Cala Agulla → Cala Mesquida: ~6 km, ~12 min'},
+  {t:'',tm:'17:00',x:'Cala Mesquida — dune selvagge, top per riprese al tramonto.'},
+  {drive:'Cala Mesquida → Can Picafort: ~30 km, ~35 min'},
+  {t:'food',tag:'cena',x:'Alcúdia murata + cena al porto. Celler Ca\'n Costa (paella) o Osteria El Patio. ~18-25€ pp'},
+ ]},
+
+{n:13,dow:'LUN',phase:'🏔 Nord',title:'Formentor · Pollença · tramonto Es Colomer',sun:'☀ 06:26 · 🌄 21:07',
+ items:[
+  {t:'',tm:'08:00',x:'Cap de Formentor + bagno a Cala Formentor. Entra in auto PRIMA delle 10:00.'},
+  {drive:'Can Picafort → Cap Formentor: ~45 km, ~55 min'},
+  {warnInline:'STRADA Ma-2210 chiusa alle auto 10:00–22:00 (15 mag–18 ott). Zona 1 (→ spiaggia): accesso finché il parcheggio 300 posti non è pieno. Zona 2 (spiaggia → faro): chiusa. Multe 100-200€ automatiche. Se entri prima delle 10:00 puoi restare; uscire è sempre permesso.'},
+  {t:'food',tag:'pranzo',tm:'13:00',x:'Pollença centro storico (senza i 365 gradini del Calvari). Bar Nou, Plaça Major — tapas, pa amb oli. ~12-15€ pp'},
+  {drive:'Pollença → Platja de Muro: ~18 km, ~22 min'},
+  {t:'beach',tag:'spiaggia',tm:'15:00',x:'Platja de Muro (lato Alcúdia) — relax e tuffi, vicino casa.'},
+  {t:'',tm:'18:00',x:'Rientro a Can Picafort: doccia e prepararsi.'},
+  {t:'sunset',tag:'tramonto',tm:'19:30',x:'Ritorno a Es Colomer / Talaia d\'Albercutx per il tramonto.'},
+  {drive:'Can Picafort → Mirador Es Colomer: ~38 km, ~45 min'},
+ ],
+ warn:'Che tramonto è: Es Colomer guarda a NORD-EST, non è un sole-sul-mare. Ma il tramonto accende di rosso le scogliere — spettacolare, dura pochi minuti. Arriva ~30 min prima.',
+ opts:[
+  {h:'🚗 Opzione A · auto',b:'A',x:'Il mirador è in Zona 1, dopo la barriera. La sera torni da fuori: la strada è chiusa fino alle 22:00, quindi in auto arrivi solo fino al punto consentito. Valuta di parcheggiare prima della barriera e proseguire, se il parcheggio spiaggia ha ancora posto.'},
+  {h:'🚌 Opzione B · bus 334',b:'B',x:'Lascia l\'auto a Port de Pollença (parcheggi lungo la ring road) e prendi il bus 334, che ferma a Es Colomer. Orari 2026: ultima salita da Alcúdia ~20:30, ultima discesa dal faro ~21:40-21:50. Col tramonto alle 21:07 fai in tempo. Biglietto a bordo, meglio con carta.'},
+ ],
+ foodEnd:'Cena: Port de Pollença al rientro (ci si passa). La Terrassa, pesce fresco. ~20-25€ pp'},
+
+{n:14,dow:'MAR',phase:'🏔 Nord',title:'La Tramuntana · tramonto di Deià',sun:'☀ 06:26 · 🌄 21:06',
+ items:[
+  {t:'',tm:'08:30',x:'Sa Calobra — strada del Nus de sa Corbata, bagno nel canyon del Torrent de Pareis.'},
+  {drive:'Can Picafort → Sa Calobra: ~75 km, ~1h40 (Ma-10 + tornanti)'},
+  {t:'food',tag:'pranzo',tm:'13:00',x:'Sóller — pranzo, poi tram di legno fino a Port de Sóller per un bagno. Ca\'n Pintxo — tapas maiorchine. ~15€ pp'},
+  {drive:'Sa Calobra → Sóller: ~35 km, ~50 min'},
+  {t:'',tm:'18:00',x:'Deià — borgo arroccato, case in pietra e artisti.'},
+  {drive:'Port de Sóller → Deià: ~10 km, ~15 min'},
+  {t:'sunset',tag:'tramonto',tm:'19:30',x:'Cala de Deià o Sa Foradada — tramonto SUL MARE (costa ovest).'},
+  {t:'food',tag:'cena',x:'Sa Fonda (Deià, terrazza) o ristorante alla Cala de Deià. ~20-25€ pp'},
+  {t:'',tm:'21:30',x:'Rientro a Can Picafort (autostrada via Palma).'},
+  {drive:'Deià → Can Picafort: ~90 km, ~1h15'},
+ ],
+ warn:'Giornata pesante (~5h30 di guida + rientro notturno). Per Sa Foradada arriva con largo anticipo o prenota il chiringuito, spazio limitato.'},
+
+{n:15,dow:'MER',phase:'🌊 Sud',title:'Muro · Sineu (mercato) · calette del Sud',sun:'☀ 06:27 · 🌄 21:05',
+ items:[
+  {t:'beach',tag:'spiaggia',tm:'mattina',x:'Platja de Muro (lato Can Picafort) — ultime ore, acqua calmissima.'},
+  {t:'',tm:'11:30',x:'Check-out e partenza per Sineu.'},
+  {drive:'Can Picafort → Sineu: ~25 km, ~30 min'},
+  {t:'food',tag:'pranzo',tm:'12:00',x:'Sineu — mercato del mercoledì (✓ 15/7). Celler Ca\'n Font — cucina casalinga. ~14€ pp'},
+  {drive:'Sineu → Caló des Moro: ~45 km, ~50 min'},
+  {t:'beach',tag:'spiaggia',tm:'14:00',x:'Caló des Moro — piscina naturale, lingua di sabbia microscopica.'},
+  {drive:'Caló des Moro → Cala Llombards: ~4 km, ~8 min'},
+  {t:'beach',tag:'spiaggia',tm:'16:00',x:'Cala Llombards — cala più ampia e comoda.'},
+  {drive:'Cala Llombards → Mondragó: ~12 km, ~18 min'},
+  {t:'beach',tag:'spiaggia',tm:'17:30',x:'Parc de Mondragó — Cala Mondragó e S\'Amarador.'},
+  {drive:'Mondragó → Sa Ràpita: ~25 km, ~30 min'},
+  {t:'food',tag:'cena',tm:'19:00',x:'Check-in Sa Ràpita. Cena: Club Nàutico — paella sulla spiaggia. +34 971 64 00 01. ~20-25€ pp'},
+ ]},
+
+{n:16,dow:'GIO',phase:'🌊 Sud',title:'Es Trenc all\'alba · Cabrera',sun:'☀ 06:27 · 🌄 21:04',
+ warnTop:'Timing stretto: il tour Cabrera 6h parte ~9:30 e devi essere all\'ufficio a Colònia 30 min prima. Il bagno all\'alba a Es Trenc dev\'essere brevissimo, o si salta.',
+ items:[
+  {t:'sunset',tag:'alba',tm:'07:15',x:'Es Trenc — bagno veloce, spiaggia deserta (opzionale).'},
+  {drive:'Sa Ràpita → Es Trenc: ~10 km · Es Trenc → Colònia: ~8 km'},
+  {t:'',tm:'09:00',x:'Ufficio operatore a Colònia de Sant Jordi, cambio biglietto.'},
+  {t:'beach',tag:'escursione',tm:'09:30',x:'Cabrera 6h: circumnavigazione, sbarco (~3h libere: castello, museo, orto botanico, faro), bagno alla Cova Blava.'},
+  {t:'',tm:'~15:30',x:'Rientro a Colònia de Sant Jordi.'},
+  {drive:'Colònia → Santanyí: ~10 km, ~15 min'},
+  {t:'food',tag:'cena',x:'Santanyí — borgo elegante. Es Cantonet — paella di pesce, agnello, cortile romantico. Prenotare! ~20-25€ pp'},
+ ],
+ tip:'Porta acqua e cibo: su Cabrera non ci sono fontane né ristoranti. Cova Blava solo se il mare lo permette.'},
+
+{n:17,dow:'VEN',phase:'🏙 Palma',title:'Cala Pi · approdo a Palma',sun:'☀ 06:28 · 🌄 21:03',
+ items:[
+  {t:'beach',tag:'spiaggia',tm:'mattina',x:'Cala Pi — fiordo dalle acque verdi. + zona sud (Es Caragol o saline per foto).'},
+  {drive:'Sa Ràpita → Cala Pi: ~12 km, ~18 min'},
+  {t:'',tm:'pom.',x:'Risalita verso Palma con calma, arrivo da Manuela ~18:30. Si lasciano i bagagli.'},
+  {drive:'Cala Pi → Palma (casa Manuela): ~40 km, ~40 min'},
+  {t:'star',tag:'speciale',tm:'sera',x:'Serata CON Manuela — cena + passeggiata (lei è del posto, vi porta nei posti giusti).'},
+ ]},
+
+{n:18,dow:'SAB',phase:'🏙 Palma',title:'Sud-Ovest: Sant Elm · Dragonera · Andratx',sun:'☀ 06:29 · 🌄 21:02',
+ items:[
+  {t:'',tm:'08:30',x:'Partenza da Palma verso il sud-ovest.'},
+  {drive:'Palma → Sant Elm: ~35 km, ~45 min'},
+  {t:'beach',tag:'isola',tm:'09:30',x:'Sant Elm — traghetto per Dragonera (Parco): sentieri, lucertole endemiche, snorkeling.'},
+  {warnInline:'Dragonera è riserva: droni vietati, si accede solo col traghetto.'},
+  {t:'food',tag:'pranzo',tm:'13:00',x:'Port d\'Andratx — il porto più elegante dell\'isola.'},
+  {drive:'Sant Elm → Port d\'Andratx: ~12 km, ~15 min'},
+  {t:'beach',tag:'spiaggia',tm:'15:00',x:'Cala Llamp o Cala Fornells — bagno.'},
+  {t:'sunset',tag:'tramonto',tm:'19:00',x:'Tramonto sul mare a Sant Elm (esposto a ovest), Dragonera sullo sfondo.'},
+  {drive:'Port d\'Andratx → Palma: ~35 km, ~40 min'},
+  {t:'food',tag:'cena',x:'Rientro a Palma — Santa Catalina o La Lonja, magari con Manuela. ~20€ pp'},
+ ]},
+
+{n:19,dow:'DOM',phase:'🏙 Palma',title:'Palma a piedi · trasferimento a S\'Arenal',sun:'☀ 06:29 · 🌄 21:01',
+ items:[
+  {t:'',tm:'09:00',x:'Palma a piedi: La Seu → Almudaina → Parc de la Mar → Banys Àrabs → Sant Francesc → La Llotja → Passeig del Born.'},
+  {t:'food',tag:'pranzo',tm:'13:00',x:'Pranzo al Mercat de l\'Olivar.'},
+  {t:'',tm:'pom.',x:'Trasferimento a S\'Arenal, check-in. Relax in spiaggia.'},
+  {drive:'Palma → S\'Arenal: ~12 km, ~15 min'},
+  {t:'food',tag:'cena',x:'Lungomare di S\'Arenal. ~15-20€ pp'},
+ ]},
+
+{n:20,dow:'LUN',phase:'🏙 Palma',title:'Relax totale · Beach Club',sun:'☀ 06:30 · 🌄 21:00',
+ items:[
+  {t:'beach',tag:'relax',tm:'tutto il giorno',x:'Purobeach Palma — vista mare 180°, piscina, lounge. Evita il traffico di Palma verso ovest.'},
+  {t:'food',tag:'cena',x:'Al beach club al tramonto o rientro in zona base. ~20-25€ pp'},
+ ]},
+
+{n:21,dow:'MAR',phase:'🏙 Palma',title:'Relax · ultimo mare · shopping',sun:'☀ 06:31 · 🌄 20:58',
+ items:[
+  {t:'beach',tag:'relax',tm:'tutto il giorno',x:'Purobeach o stabilimento a S\'Arenal — ultima giornata di puro relax.'},
+  {t:'',tm:'pom.',x:'Shopping souvenir (ensaïmades, Flor de Sal, vino Binissalem), bagagli.'},
+  {t:'food',tag:'cena',x:'Ultima cena in zona base o Palma. ~20-25€ pp'},
+ ]},
+
+{n:22,dow:'MER',phase:'🏙 Palma',title:'Rientro · Palma → Napoli',sun:'☀ 06:32 · 🌄 20:57',
+ items:[
+  {t:'',tm:'08:30',x:'Check-out, partenza per l\'aeroporto.'},
+  {drive:'S\'Arenal → Aeroporto PMI: ~5 km, ~10 min'},
+  {t:'',tm:'10:30',x:'Riconsegna auto (entro 10:30-10:45). Verifica apertura banco.'},
+  {t:'',tm:'13:10',x:'Volo Palma → Napoli. ✈️'},
+ ]},
+];
+
+// ---------- RENDER ITINERARY ----------
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+let cur='';
+const html=days.map((d,i)=>{
+  const phaseHdr = d.phase!==cur ? (cur=d.phase, `<div class="sec-title">${d.phase}</div>`) : '';
+  let body='';
+  if(d.warnTop) body+=`<div class="note warn">⚠️ ${esc(d.warnTop)}</div>`;
+  if(d.tip) body+=`<div class="note tip">✅ ${esc(d.tip)}</div>`;
+  body+='<div class="tl">';
+  d.items.forEach(it=>{
+    if(it.drive){body+=`<div class="drive-line">${esc(it.drive)}</div>`;return}
+    if(it.warnInline){body+=`<div class="note warn">⚠️ ${esc(it.warnInline)}</div>`;return}
+    const tag=it.tag?`<span class="tag ${it.t}">${it.tag}</span>`:'';
+    const tm=it.tm?`<span class="tm">${it.tm}</span>`:'';
+    body+=`<div class="item t-${it.t||''}"><span class="dot"></span>${tag}${tm}${esc(it.x)}</div>`;
+  });
+  body+='</div>';
+  if(d.opts){
+    body+='<div style="padding:0 16px 4px"><div class="opts">';
+    d.opts.forEach(o=>{body+=`<div class="opt"><h4>${esc(o.h)} <span class="badge">${o.b}</span></h4><p>${esc(o.x)}</p></div>`});
+    body+='</div></div>';
+  }
+  if(d.foodEnd) body+=`<div class="tl" style="padding-top:0"><div class="item t-food"><span class="dot"></span><span class="tag food">cena</span>${esc(d.foodEnd)}</div></div>`;
+  if(d.warn) body+=`<div style="padding:0 16px 14px"><div class="note warn">⚠️ ${esc(d.warn)}</div></div>`;
+  return `${phaseHdr}
+  <div class="day${i===2?' open':''}">
+    <div class="day-head" onclick="this.parentElement.classList.toggle('open')">
+      <div class="day-num"><b>${d.n}</b><small>${d.dow}</small></div>
+      <div class="day-h-txt"><h3>${esc(d.title)}</h3><div class="day-sun">${d.sun}</div></div>
+      <div class="day-caret">▶</div>
+    </div>
+    <div class="day-body">${body}</div>
+  </div>`;
+}).join('');
+document.getElementById('itin').innerHTML=html;
+
+// ---------- NAV ----------
+function show(v){
+  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id===v));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  document.querySelectorAll('#phases .phase').forEach(p=>p.classList.toggle('on',p.dataset.v===v));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('#nav button, #phases .phase').forEach(el=>el.addEventListener('click',()=>show(el.dataset.v)));
+</script>
+</body>
+</html>
